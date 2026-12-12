@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bilingual Book of Mormon Reader
 
-## Getting Started
+Next.js App Router application with a Neon Postgres database managed by Drizzle
+ORM. Chapter text, heading metadata, audio URLs, and word timings are modeled in
+Postgres; audio files belong in Vercel Blob, not in the database.
 
-First, run the development server:
+## Requirements
 
-```bash
+- Node.js 20.9 or newer
+- A Neon Postgres connection string (`DATABASE_URL`)
+- A Vercel Blob read/write token (`BLOB_READ_WRITE_TOKEN`) when uploading audio
+
+Copy `.env.example` to `.env.local` and set the values for your own services.
+Never commit `.env.local` or actual credentials.
+
+## Development
+
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Generate a migration after changing `src/lib/db/schema.ts`:
 
-## Learn More
+```powershell
+npm run db:generate
+```
 
-To learn more about Next.js, take a look at the following resources:
+Apply generated migrations to the configured database:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```powershell
+npm run db:migrate
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Content ingestion and audio alignment
 
-## Deploy on Vercel
+No source scraper, chapter data, or audio uploads are included. Before ingesting
+or re-hosting scripture text and recordings, ensure you have permission to
+redistribute those materials. The planned one-time alignment workflow will use
+Python/WhisperX after an authorized chapter text and audio file are available.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Environment variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Neon Postgres connection string used by Drizzle |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob token for authorized audio uploads |
