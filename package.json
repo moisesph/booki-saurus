@@ -8,10 +8,13 @@
     "start": "next start",
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "ingest": "tsx --env-file=.env.local scripts/ingest-chapter.ts"
   },
   "dependencies": {
     "@vercel/blob": "2.4.0",
+    "better-auth": "^1.7.31",
+    "cheerio": "^1.2.0",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.1",
     "postgres": "^4.3.0",

@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-brand-green: #31914a;
+  --color-brand-green-dark: #1f6b34;
+  --color-brand-lime: #6cb33f;
+  --color-brand-orange: #f5a623;
+  --color-brand-orange-dark: #e8890c;
+  --color-brand-cream: #fff8ec;
+  --color-brand-ink: #2b2b2b;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-float: float 4s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-14px) rotate(1deg); }
   }
 }
 
+@theme inline {
+  --font-sans: var(--font-open-sans);
+  --font-serif: var(--font-lora);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-brand-ink);
+  font-family: var(--font-open-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Deja espacio para la barra pegajosa al saltar a una sección */
+section[id] {
+  scroll-margin-top: 80px;
 }

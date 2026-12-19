@@ -71,3 +71,5 @@ export const verses = pgTable(
   },
   (table) => [unique().on(table.chapterId, table.number)],
 );
+
+export * from "./auth-schema";
